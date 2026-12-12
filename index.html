@@ -188,7 +188,6 @@
       cursor: pointer;
     }
 
-    /* Subtle Outer Scan Ring */
     .scan-ring {
       position: absolute;
       width: 158px;
@@ -261,7 +260,6 @@
       }
     }
 
-    /* Cheek Accents + Eyes + Expressive Mouth */
     .cheek {
       position: absolute;
       top: 66px;
@@ -312,7 +310,6 @@
       background: rgba(255, 255, 255, 0.88);
     }
 
-    /* Mouth Arc / Smile / O-mouth */
     .cute-mouth {
       width: 16px;
       height: 7px;
@@ -402,6 +399,34 @@
       letter-spacing: 0.2px;
     }
 
+    /* Quick Catch Banner when returning from Back Tap Shortcut */
+    .catch-banner {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.22s ease;
+    }
+
+    .catch-banner.visible {
+      display: inline-flex;
+    }
+
+    .catch-banner:active {
+      transform: scale(0.95);
+    }
+
     .thumb-card {
       position: absolute;
       top: 10px;
@@ -452,7 +477,6 @@
       z-index: 20;
     }
 
-    /* Clean Vector Chips (No Emojis) */
     .chips-row {
       display: flex;
       gap: 8px;
@@ -829,6 +853,10 @@
         </div>
       </div>
       <div class="tap-hint" id="tapHint">Нажми на сферу — сказать и сразу отправить</div>
+      <button class="catch-banner" id="catchBanner" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>
+        <span>Забрать скрин из буфера</span>
+      </button>
     </div>
 
     <div class="dock">
@@ -852,7 +880,7 @@
       </div>
 
       <div class="glass-card">
-        <div class="msg-text" id="output">На связи, босс. Кидай скрин экрана или жми на сферу — разберёмся.</div>
+        <div class="msg-text" id="output">На связи, босс. Постучи по крышке — команда закинет скрин в буфер и откроет меня.</div>
         <div class="card-footer">
           <div class="mini-bars" id="miniBars">
             <span></span><span></span><span></span><span></span><span></span>
@@ -937,6 +965,7 @@
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
     const tapHint = document.getElementById('tapHint');
+    const catchBanner = document.getElementById('catchBanner');
     const output = document.getElementById('output');
     const miniBars = document.getElementById('miniBars');
     const btnMic = document.getElementById('btnMic');
@@ -1068,7 +1097,7 @@
       }
     }
 
-    // --- VOICE OUTPUT (iOS Safari Safe Speech) ---
+    // --- VOICE OUTPUT ---
     const btnSound = document.getElementById('btnSound');
     const iconSoundOn = document.getElementById('iconSoundOn');
     const iconSoundOff = document.getElementById('iconSoundOff');
@@ -1134,7 +1163,6 @@
         };
 
         window.speechSynthesis.speak(utter);
-        // iOS Safari sometimes stalls speechSynthesis queue
         setTimeout(() => {
           if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         }, 120);
@@ -1147,7 +1175,7 @@
       if (lastReplyText) speak(lastReplyText);
     };
 
-    // --- FAST SPEECH RECOGNITION WITH SMART END-OF-SPEECH TIMER ---
+    // --- FAST SPEECH RECOGNITION ---
     function clearSilenceTimer() {
       if (silenceTimer) {
         clearTimeout(silenceTimer);
@@ -1196,7 +1224,6 @@
           output.textContent = `Ты: ${lastTranscript}`;
         }
         clearSilenceTimer();
-        // Send quickly once phrase finishes or after a short 950ms pause
         if (gotFinal && lastTranscript) {
           silenceTimer = setTimeout(finalizeVoiceQuery, 250);
         } else if (lastTranscript) {
@@ -1259,9 +1286,19 @@
       }
     };
 
-    // --- SCREENSHOT / IMAGE INPUT ---
+    // --- BACK-TAP / CLIPBOARD SCREENSHOT HANDLER ---
+    function showCatchBanner() {
+      if (!getSavedKey() || isThinking) return;
+      catchBanner.classList.add('visible');
+    }
+
+    function hideCatchBanner() {
+      catchBanner.classList.remove('visible');
+    }
+
     async function readClipboardImage(autoRun = true) {
       if (!getSavedKey()) return;
+      hideCatchBanner();
       if (!navigator.clipboard || !navigator.clipboard.read) {
         if (!autoRun) output.textContent = 'Выбери скрин через иконку галереи рядом.';
         return;
@@ -1276,13 +1313,14 @@
             return;
           }
         }
-        if (!autoRun) output.textContent = 'В буфере обмена нет картинки. Сделай скрин или выбери из галереи.';
+        if (!autoRun) output.textContent = 'В буфере обмена нет картинки. Постучи по крышке или выбери фото.';
       } catch (_) {
-        if (!autoRun) output.textContent = 'Нажми «Вставить» при запросе Safari или выбери скрин из галереи.';
+        if (!autoRun) output.textContent = 'Нажми «Забрать скрин из буфера» / «Вставить» или выбери файл.';
       }
     }
 
     function loadBlob(blob, autoRun = true) {
+      hideCatchBanner();
       const reader = new FileReader();
       reader.onload = () => {
         imageMime = blob.type || 'image/jpeg';
@@ -1290,7 +1328,7 @@
         thumbImg.src = reader.result;
         thumbCard.style.display = 'block';
         if (autoRun) {
-          askGemini('Проанализируй этот экран и дай точный разбор.');
+          askGemini('Проанализируй этот скрин экрана и дай точный разбор.');
         }
       };
       reader.readAsDataURL(blob);
@@ -1302,10 +1340,22 @@
       thumbImg.src = '';
     }
 
+    catchBanner.onclick = () => {
+      unlockAudio();
+      readClipboardImage(true);
+    };
+
     btnClip.onclick = () => {
       unlockAudio();
       readClipboardImage(true);
     };
+
+    // When returning to Broski after Back-Tap shortcut opens the URL, surface quick-catch button
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && getSavedKey() && !isThinking) {
+        showCatchBanner();
+      }
+    });
 
     fileInput.onchange = (e) => {
       unlockAudio();
@@ -1348,6 +1398,7 @@
       }
       if (isThinking) return;
 
+      hideCatchBanner();
       setVisualState('thinking');
       output.textContent = 'Сканирую...';
 
@@ -1412,7 +1463,7 @@
       if (!getSavedKey()) {
         openKeyGate(false);
       } else {
-        setTimeout(() => readClipboardImage(true), 450);
+        showCatchBanner();
       }
     });
   </script>
