@@ -168,6 +168,11 @@
       box-shadow: 0 0 12px #fbbf24;
     }
 
+    .status-dot.speaking {
+      background: #34d399;
+      box-shadow: 0 0 12px #34d399;
+    }
+
     #stage {
       flex: 1;
       display: flex;
@@ -180,56 +185,19 @@
 
     .dot-arena {
       position: relative;
-      width: 230px;
-      height: 230px;
+      width: 220px;
+      height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .scan-ring {
-      position: absolute;
-      width: 158px;
-      height: 158px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-      transition: transform 0.35s ease, border-color 0.35s ease;
-    }
-
-    .scan-ring::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-    }
-
-    .dot-arena.thinking .scan-ring {
-      border-color: rgba(251, 191, 36, 0.35);
-      animation: orbitSpin 1.6s linear infinite;
-    }
-
-    .dot-arena.listening .scan-ring {
-      border-color: rgba(251, 113, 133, 0.4);
-      transform: scale(1.08);
-    }
-
-    @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
+    /* Clean Dot Sphere without Orbit Ring */
     .broski-dot {
       position: relative;
-      width: 126px;
-      height: 126px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       background: radial-gradient(circle at 34% 26%, #ffffff 0%, #e4e4e7 50%, #a1a1aa 88%, #71717a 100%);
       box-shadow:
@@ -241,7 +209,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.5s ease, box-shadow 0.3s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s ease, box-shadow 0.3s ease;
       animation: breathe 4.2s ease-in-out infinite;
     }
 
@@ -260,27 +228,69 @@
       }
     }
 
+    /* Funny Popping Reaction Bubble */
+    .mood-tag {
+      position: absolute;
+      top: -12px;
+      right: -8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #18181f;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(6px) scale(0.8);
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      pointer-events: none;
+    }
+
+    .mood-tag.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Expressive Brows + Eyes + Mouth + Cheeks */
     .cheek {
       position: absolute;
-      top: 66px;
+      top: 70px;
       width: 13px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(244, 63, 94, 0.22);
+      background: rgba(244, 63, 94, 0.25);
       filter: blur(1px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .cheek.left { left: 22px; }
-    .cheek.right { right: 22px; }
+    .cheek.left { left: 21px; }
+    .cheek.right { right: 21px; }
 
     .cute-face {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transform: translateY(1px);
-      transition: transform 0.2s ease;
+      gap: 5px;
+      transform: translateY(2px);
+      transition: transform 0.18s ease;
+    }
+
+    .brows-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      height: 7px;
+    }
+
+    .brow {
+      width: 11px;
+      height: 2.4px;
+      border-radius: 999px;
+      background: #09090b;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
 
     .eyes-row {
@@ -292,34 +302,36 @@
 
     .cute-eye {
       width: 9px;
-      height: 14px;
+      height: 13px;
       border-radius: 999px;
       background: #09090b;
-      transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
       position: relative;
     }
 
     .cute-eye::after {
       content: '';
       position: absolute;
-      top: 2.5px;
+      top: 2.2px;
       left: 2px;
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
     }
 
     .cute-mouth {
+      margin-top: 2px;
       width: 16px;
       height: 7px;
-      border-bottom: 2.3px solid #09090b;
+      border-bottom: 2.4px solid #09090b;
       border-left: 1.5px solid transparent;
       border-right: 1.5px solid transparent;
       border-radius: 0 0 12px 12px;
       transition: all 0.14s ease;
     }
 
+    /* Mood & State Expressions */
     .dot-arena.blink .cute-eye {
       height: 2.2px;
       transform: scaleX(1.15);
@@ -327,6 +339,24 @@
     .dot-arena.blink .cute-eye::after {
       opacity: 0;
     }
+
+    /* Rock / Skeptic / Roasted Mood */
+    .dot-arena.mood-skeptic .brow.left { transform: translateY(2px) rotate(14deg); }
+    .dot-arena.mood-skeptic .brow.right { transform: translateY(-2px) rotate(-10deg); }
+    .dot-arena.mood-skeptic .cute-eye.right { height: 7px; border-radius: 999px 999px 3px 3px; }
+    .dot-arena.mood-skeptic .cute-mouth { width: 12px; height: 2.4px; border: none; background: #09090b; border-radius: 999px; transform: translateX(2px); }
+
+    /* Hyped / Laughing Mood */
+    .dot-arena.mood-hyped .brow.left { transform: translateY(-2px) rotate(-10deg); }
+    .dot-arena.mood-hyped .brow.right { transform: translateY(-2px) rotate(10deg); }
+    .dot-arena.mood-hyped .cute-eye { height: 8px; border-radius: 999px 999px 2px 2px; }
+    .dot-arena.mood-hyped .cute-mouth { width: 20px; height: 11px; border: 2.4px solid #09090b; border-radius: 4px 4px 14px 14px; background: rgba(9,9,11,0.85); }
+    .dot-arena.mood-hyped .cheek { background: rgba(251, 113, 133, 0.45); transform: scale(1.2); }
+
+    /* Shocked / Surprised Mood */
+    .dot-arena.mood-shock .brow { transform: translateY(-3px); }
+    .dot-arena.mood-shock .cute-eye { width: 11px; height: 15px; }
+    .dot-arena.mood-shock .cute-mouth { width: 11px; height: 12px; border: 2.4px solid #09090b; border-radius: 50%; }
 
     .dot-arena.listening .broski-dot {
       animation: listenBlob 1.5s ease-in-out infinite;
@@ -337,7 +367,7 @@
         inset 0 6px 14px rgba(255, 255, 255, 0.95);
     }
     .dot-arena.listening .cute-eye {
-      height: 16px;
+      height: 15px;
       width: 10px;
     }
     .dot-arena.listening .cute-mouth {
@@ -356,14 +386,10 @@
     .dot-arena.thinking .broski-dot {
       animation: thinkSpin 1.4s ease-in-out infinite;
     }
-    .dot-arena.thinking .cute-eye:first-child {
-      height: 10px;
-      transform: translateY(-2px);
-    }
-    .dot-arena.thinking .cute-eye:last-child {
-      height: 14px;
-      transform: translateY(-3px);
-    }
+    .dot-arena.thinking .brow.left { transform: rotate(12deg); }
+    .dot-arena.thinking .brow.right { transform: rotate(-12deg); }
+    .dot-arena.thinking .cute-eye.left { height: 9px; transform: translateY(-2px); }
+    .dot-arena.thinking .cute-eye.right { height: 13px; transform: translateY(-3px); }
     .dot-arena.thinking .cute-mouth {
       width: 12px;
       height: 5px;
@@ -388,18 +414,44 @@
 
     @keyframes speakPulse {
       0% { transform: scale(1); border-radius: 50%; }
-      100% { transform: scale(1.07); border-radius: 47% 53% 48% 52% / 52% 48% 52% 48%; }
+      100% { transform: scale(1.06); border-radius: 47% 53% 48% 52% / 52% 48% 52% 48%; }
     }
 
     .tap-hint {
       margin-top: 8px;
       font-size: 11.5px;
       color: var(--text-secondary);
-      opacity: 0.7;
+      opacity: 0.72;
       letter-spacing: 0.2px;
     }
 
-    /* Quick Catch Banner when returning from Back Tap Shortcut */
+    /* Big Interrupt Stop Pill when Speaking */
+    .stop-speak-btn {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #fda4af;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      animation: popIn 0.18s ease;
+    }
+
+    .stop-speak-btn.visible {
+      display: inline-flex;
+    }
+
+    .stop-speak-btn:active {
+      transform: scale(0.94);
+    }
+
     .catch-banner {
       margin-top: 10px;
       display: none;
@@ -582,6 +634,11 @@
       padding: 2px 6px;
     }
 
+    .copy-tag.stop-inline {
+      color: #fb7185;
+      font-weight: 700;
+    }
+
     .composer {
       display: flex;
       align-items: center;
@@ -686,6 +743,7 @@
       box-shadow: 0 0 24px rgba(251, 113, 133, 0.5);
     }
 
+    /* Voice & Key Settings Sheet */
     .gate-overlay {
       position: fixed;
       inset: 0;
@@ -748,20 +806,25 @@
       color: var(--text-secondary);
     }
 
-    .gate-input {
+    .gate-input, .gate-select {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 16px;
       border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0 14px;
       color: var(--text);
       font-size: 13.5px;
       outline: none;
       user-select: text;
     }
 
-    .gate-input:focus {
+    .gate-select option {
+      background: #111115;
+      color: #fafafa;
+    }
+
+    .gate-input:focus, .gate-select:focus {
       border-color: #ffffff;
     }
 
@@ -811,7 +874,7 @@
 
   <div id="app">
     <header>
-      <button class="hdr-btn" id="btnSound" title="Озвучка">
+      <button class="hdr-btn" id="btnSound" title="Озвучка / Стоп">
         <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
         </svg>
@@ -820,12 +883,12 @@
         </svg>
       </button>
 
-      <div class="status-pill">
+      <div class="status-pill" id="statusPill">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">Broski</span>
       </div>
 
-      <button class="hdr-btn" id="btnOpenKey" title="API Ключ">
+      <button class="hdr-btn" id="btnOpenKey" title="Настройки ключа и голоса">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
         </svg>
@@ -839,20 +902,30 @@
       </div>
 
       <div class="dot-arena" id="dotArena">
-        <div class="scan-ring"></div>
         <div class="broski-dot" id="broskiDot">
+          <span class="mood-tag" id="moodTag">БРУХ</span>
           <span class="cheek left"></span>
           <span class="cheek right"></span>
           <div class="cute-face" id="cuteFace">
+            <div class="brows-row">
+              <span class="brow left"></span>
+              <span class="brow right"></span>
+            </div>
             <div class="eyes-row">
-              <span class="cute-eye"></span>
-              <span class="cute-eye"></span>
+              <span class="cute-eye left"></span>
+              <span class="cute-eye right"></span>
             </div>
             <span class="cute-mouth" id="cuteMouth"></span>
           </div>
         </div>
       </div>
-      <div class="tap-hint" id="tapHint">Нажми на сферу — сказать и сразу отправить</div>
+      <div class="tap-hint" id="tapHint">Тапни по сфере — сказать и сразу отправить</div>
+
+      <button class="stop-speak-btn" id="stopSpeakBtn" type="button">
+        <span>■</span>
+        <span>Заткнуть (Стоп речь)</span>
+      </button>
+
       <button class="catch-banner" id="catchBanner" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>
         <span>Забрать скрин из буфера</span>
@@ -869,24 +942,25 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Решить тест</span>
         </button>
-        <button class="chip" onclick="quickAsk('Переведи текст на экране на русский и выдели главное.')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>Перевод</span>
+        <button class="chip" onclick="quickAsk('Подъеби меня по-братски на основе того, что на экране, но с пользой.')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20.66 8A10 10 0 0 0 12 2v6h8.66z"/></svg>
+          <span>Прожарка</span>
         </button>
-        <button class="chip" onclick="quickAsk('Что думаешь по рынку прямо сейчас? Ответь коротко в стиле Джарвиса.')">
+        <button class="chip" onclick="quickAsk('Что думаешь по рынку прямо сейчас? Ответь коротко и дерзко в стиле Джарвиса.')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span>Статус</span>
         </button>
       </div>
 
       <div class="glass-card">
-        <div class="msg-text" id="output">На связи, босс. Постучи по крышке — команда закинет скрин в буфер и откроет меня.</div>
+        <div class="msg-text" id="output">На связи, босс. Тапни по сфере для эмоций или кидай скрин — разберёмся без соплей.</div>
         <div class="card-footer">
           <div class="mini-bars" id="miniBars">
             <span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span>
           </div>
           <div class="footer-actions">
+            <button class="copy-tag stop-inline" id="btnStopInline" style="display:none;">СТОП</button>
             <button class="copy-tag" id="btnReplay" title="Озвучить снова">Озвучить</button>
             <button class="copy-tag" id="btnCopy">Копировать</button>
           </div>
@@ -929,23 +1003,27 @@
     </div>
   </div>
 
-  <!-- Mandatory First-Run API Key Modal -->
+  <!-- Key & Voice Settings Modal -->
   <div class="gate-overlay" id="keyGate">
     <div class="gate-box">
-      <div class="gate-badge">Локальная авторизация</div>
-      <div class="gate-title">Подключи свой Gemini API-ключ</div>
-      <div class="gate-desc">Ключ сохранится только в памяти этого браузера на твоём устройстве. Без него ассистент не запустится.</div>
-      <input type="password" class="gate-input" id="gateInput" placeholder="Вставь ключ формата AIzaSy...">
+      <div class="gate-badge">Ключ и голос Broski</div>
+      <div class="gate-title">Настройки ассистента</div>
+      <div class="gate-desc">Ключ хранится локально на устройстве. Выбери голос (для более мужского/плотного звучания на iOS снизь тон ниже 0.85 или выбери голос из списка).</div>
+      <input type="password" class="gate-input" id="gateInput" placeholder="Ключ Gemini формата AIzaSy...">
+      <select class="gate-select" id="voiceSelect">
+        <option value="">Автоподбор голоса (с пониженным тоном)</option>
+      </select>
       <div class="gate-error" id="gateError">Введи корректный ключ API без пробелов.</div>
       <div class="gate-btns">
         <button class="gate-btn" id="btnGateCancel" style="display:none;">Отмена</button>
-        <button class="gate-btn confirm" id="btnGateSave">Сохранить и войти</button>
+        <button class="gate-btn confirm" id="btnGateSave">Сохранить</button>
       </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'broski_v3_gemini_key';
+    const VOICE_URI_KEY = 'broski_voice_uri';
     const MODEL = 'gemini-3.5-flash-lite';
 
     let imageBase64 = null;
@@ -956,15 +1034,20 @@
     let voiceMuted = false;
     let recognition = null;
     let silenceTimer = null;
+    let speechWatchdog = null;
     let lastTranscript = '';
     let lastReplyText = '';
+    let moodIndex = 0;
 
     const dotArena = document.getElementById('dotArena');
     const cuteFace = document.getElementById('cuteFace');
     const cuteMouth = document.getElementById('cuteMouth');
+    const moodTag = document.getElementById('moodTag');
     const statusDot = document.getElementById('statusDot');
     const statusText = document.getElementById('statusText');
     const tapHint = document.getElementById('tapHint');
+    const stopSpeakBtn = document.getElementById('stopSpeakBtn');
+    const btnStopInline = document.getElementById('btnStopInline');
     const catchBanner = document.getElementById('catchBanner');
     const output = document.getElementById('output');
     const miniBars = document.getElementById('miniBars');
@@ -976,9 +1059,32 @@
     const thumbCard = document.getElementById('thumbCard');
     const thumbImg = document.getElementById('thumbImg');
 
-    // --- API KEY GATE LOGIC ---
+    // --- FUNNY MOODS ON TAP ---
+    const moods = [
+      { cls: 'mood-skeptic', tag: 'ЧЕГО?!', pitch: 0.78, rate: 1.05, line: 'Серьёзно, босс? Я же не калькулятор из пятёрочки.' },
+      { cls: 'mood-hyped', tag: 'ЛЕЦГОУ', pitch: 0.86, rate: 1.2, line: 'О, вот это уже интересно. Погнали разбирать!' },
+      { cls: 'mood-shock', tag: 'БРУХ', pitch: 0.74, rate: 1.0, line: 'А вот этого я вообще не ожидал. Ты точно в своём уме?' }
+    ];
+
+    function triggerMoodReaction() {
+      const m = moods[moodIndex % moods.length];
+      moodIndex++;
+      dotArena.classList.remove('mood-skeptic', 'mood-hyped', 'mood-shock');
+      dotArena.classList.add(m.cls);
+      moodTag.textContent = m.tag;
+      moodTag.classList.add('show');
+      output.textContent = m.line;
+      speak(m.line, m.pitch, m.rate);
+      setTimeout(() => {
+        dotArena.classList.remove(m.cls);
+        moodTag.classList.remove('show');
+      }, 2200);
+    }
+
+    // --- API KEY & VOICE MODAL ---
     const keyGate = document.getElementById('keyGate');
     const gateInput = document.getElementById('gateInput');
+    const voiceSelect = document.getElementById('voiceSelect');
     const gateError = document.getElementById('gateError');
     const btnGateCancel = document.getElementById('btnGateCancel');
     const btnGateSave = document.getElementById('btnGateSave');
@@ -987,7 +1093,30 @@
       return (localStorage.getItem(STORAGE_KEY) || '').trim();
     }
 
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const savedUri = localStorage.getItem(VOICE_URI_KEY) || '';
+      voiceSelect.innerHTML = '<option value="">Автоподбор голоса (плотнее и ниже)</option>';
+      voices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === savedUri) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    }
+
     function openKeyGate(allowCancel = false) {
+      stopSpeakingNow(false);
+      populateVoices();
       gateInput.value = getSavedKey();
       gateError.style.display = 'none';
       btnGateCancel.style.display = allowCancel ? 'block' : 'none';
@@ -1015,37 +1144,53 @@
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
+      localStorage.setItem(VOICE_URI_KEY, voiceSelect.value);
       gateError.style.display = 'none';
       closeKeyGate();
-      output.textContent = 'Ключ принят. Я в сети, босс — чем займёмся?';
+      output.textContent = 'Настройки сохранены, босс. Готов к работе.';
       readClipboardImage(true);
     };
 
-    // --- CUTE DOT INTERACTIONS & MOUTH/EYE ANIMATION ---
+    // --- CUTE DOT INTERACTIONS ---
     setInterval(() => {
       if (isListening || isThinking || isSpeaking) return;
       dotArena.classList.add('blink');
       setTimeout(() => dotArena.classList.remove('blink'), 150);
     }, 3400);
 
+    let touchMovedOnDot = false;
+    dotArena.addEventListener('touchstart', () => {
+      touchMovedOnDot = false;
+    }, { passive: true });
+
     dotArena.addEventListener('touchmove', (e) => {
+      touchMovedOnDot = true;
       if (!e.touches[0]) return;
       const rect = dotArena.getBoundingClientRect();
       const dx = ((e.touches[0].clientX - rect.left) / rect.width - 0.5) * 14;
       const dy = ((e.touches[0].clientY - rect.top) / rect.height - 0.5) * 10;
-      cuteFace.style.transform = `translate(${dx}px, ${dy + 1}px)`;
+      cuteFace.style.transform = `translate(${dx}px, ${dy + 2}px)`;
     }, { passive: true });
 
     dotArena.addEventListener('touchend', () => {
-      cuteFace.style.transform = 'translate(0px, 1px)';
+      cuteFace.style.transform = 'translate(0px, 2px)';
     });
 
     dotArena.onclick = () => {
+      if (touchMovedOnDot) return;
       if (!getSavedKey()) {
         openKeyGate(false);
         return;
       }
-      btnMic.click();
+      if (isSpeaking) {
+        stopSpeakingNow(true);
+        return;
+      }
+      if (isListening) {
+        finalizeVoiceQuery();
+        return;
+      }
+      triggerMoodReaction();
     };
 
     const bars = miniBars.querySelectorAll('span');
@@ -1081,91 +1226,133 @@
       dotArena.className = 'dot-arena' + (mode !== 'idle' ? ` ${mode}` : '');
       statusDot.className = 'status-dot' + (mode !== 'idle' ? ` ${mode}` : '');
       btnMic.classList.toggle('live', isListening);
+      stopSpeakBtn.classList.toggle('visible', isSpeaking);
+      btnStopInline.style.display = isSpeaking ? 'inline-block' : 'none';
 
       if (mode === 'listening') {
         statusText.textContent = 'Слушаю...';
-        tapHint.textContent = 'Пауза 1 сек — и сразу отправлю';
+        tapHint.textContent = 'Пауза 0.9 сек — и сразу отправлю';
       } else if (mode === 'thinking') {
         statusText.textContent = 'Думаю...';
         tapHint.textContent = 'Анализирую запрос';
       } else if (mode === 'speaking') {
-        statusText.textContent = 'Говорю';
-        tapHint.textContent = 'Нажми на сферу, чтобы прервать';
+        statusText.textContent = 'Говорю · Тап для стопа';
+        tapHint.textContent = 'Нажми на сферу или «Заткнуть» чтобы прервать';
       } else {
         statusText.textContent = 'Broski';
-        tapHint.textContent = 'Нажми на сферу — сказать и сразу отправить';
+        tapHint.textContent = 'Тапни по сфере для реакции или жми микрофон';
       }
     }
 
-    // --- VOICE OUTPUT ---
+    // --- HARD INTERRUPTIBLE VOICE OUTPUT ---
+    function stopSpeakingNow(updateState = true) {
+      if (speechWatchdog) {
+        clearInterval(speechWatchdog);
+        speechWatchdog = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+      if (updateState && isSpeaking) {
+        setVisualState('idle');
+      }
+    }
+
+    stopSpeakBtn.onclick = () => stopSpeakingNow(true);
+    btnStopInline.onclick = () => stopSpeakingNow(true);
+
     const btnSound = document.getElementById('btnSound');
     const iconSoundOn = document.getElementById('iconSoundOn');
     const iconSoundOff = document.getElementById('iconSoundOff');
 
-    function unlockAudio() {
-      if (!('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.resume();
-        const warm = new SpeechSynthesisUtterance('');
-        warm.lang = 'ru-RU';
-        warm.volume = 0;
-        window.speechSynthesis.speak(warm);
-      } catch (_) {}
-    }
-
     btnSound.onclick = () => {
+      if (isSpeaking) {
+        stopSpeakingNow(true);
+        return;
+      }
       voiceMuted = !voiceMuted;
       btnSound.classList.toggle('muted-active', voiceMuted);
       iconSoundOn.style.display = voiceMuted ? 'none' : 'block';
       iconSoundOff.style.display = voiceMuted ? 'block' : 'none';
-      if (voiceMuted && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        if (isSpeaking) setVisualState('idle');
-      } else if (!voiceMuted) {
-        unlockAudio();
-        if (lastReplyText) speak(lastReplyText);
+      if (voiceMuted) {
+        stopSpeakingNow(true);
+      } else if (lastReplyText) {
+        speak(lastReplyText);
       }
     };
 
-    function pickRussianVoice() {
+    function pickExpressiveVoice() {
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      return (
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ru') && v.localService) ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ru')) ||
-        null
+      const savedUri = localStorage.getItem(VOICE_URI_KEY) || '';
+      if (savedUri) {
+        const chosen = voices.find((v) => v.voiceURI === savedUri);
+        if (chosen) return chosen;
+      }
+      const ruVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ru'));
+      // Prefer male/deeper-named or enhanced voices if present on device
+      const preferred = ruVoices.find((v) =>
+        /yuri|dmitry|maxim|ivan|alex|daniel|male|муж/i.test(v.name)
       );
+      return preferred || ruVoices[0] || null;
     }
 
-    if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
-      speechSynthesis.onvoiceschanged = () => pickRussianVoice();
-    }
-
-    function speak(text) {
+    function speak(text, customPitch = 0.78, customRate = 1.12) {
       lastReplyText = text;
-      if (voiceMuted || !('speechSynthesis' in window) || !text) return;
+      stopSpeakingNow(false);
+      if (voiceMuted || !('speechSynthesis' in window) || !text) {
+        setVisualState('idle');
+        return;
+      }
       try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
         const clean = text.replace(/[*#_`~]/g, '').trim();
-        const utter = new SpeechSynthesisUtterance(clean);
-        utter.lang = 'ru-RU';
-        utter.rate = 1.08;
-        const ruVoice = pickRussianVoice();
-        if (ruVoice) utter.voice = ruVoice;
+        // Split into short sentences so stopping is instant & cadence is more expressive
+        const chunks = clean.match(/[^.!?…]+[.!?…]*|.+$/g)?.map((s) => s.trim()).filter(Boolean) || [clean];
+        let idx = 0;
+        let stoppedManually = false;
 
-        utter.onstart = () => setVisualState('speaking');
-        utter.onend = () => {
-          if (isSpeaking) setVisualState('idle');
-        };
-        utter.onerror = () => {
-          if (isSpeaking) setVisualState('idle');
+        setVisualState('speaking');
+
+        const playNext = () => {
+          if (stoppedManually || voiceMuted || idx >= chunks.length) {
+            stopSpeakingNow(true);
+            return;
+          }
+          const part = chunks[idx++];
+          const utter = new SpeechSynthesisUtterance(part);
+          utter.lang = 'ru-RU';
+          // Lower pitch + slightly lively rate avoids flat robotic/high-pitched tone
+          utter.pitch = customPitch;
+          utter.rate = customRate;
+          const v = pickExpressiveVoice();
+          if (v) utter.voice = v;
+
+          utter.onend = () => {
+            if (!stoppedManually) playNext();
+          };
+          utter.onerror = () => {
+            if (!stoppedManually) playNext();
+          };
+
+          window.speechSynthesis.speak(utter);
         };
 
-        window.speechSynthesis.speak(utter);
-        setTimeout(() => {
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        }, 120);
+        // Allow immediate cancel on next speak/stop call
+        const originalStop = stopSpeakingNow;
+        stopSpeakingNow = (updateState = true) => {
+          stoppedManually = true;
+          originalStop(updateState);
+        };
+
+        playNext();
+
+        // Safety timer in case iOS speechSynthesis hangs
+        const estMs = Math.max(2500, clean.length * 95);
+        speechWatchdog = setTimeout(() => {
+          if (isSpeaking) stopSpeakingNow(true);
+        }, estMs);
       } catch (_) {
         setVisualState('idle');
       }
@@ -1206,7 +1393,7 @@
       recognition.maxAlternatives = 1;
 
       recognition.onstart = () => {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        stopSpeakingNow(false);
         lastTranscript = '';
         setVisualState('listening');
         output.textContent = 'Слушаю...';
@@ -1225,9 +1412,9 @@
         }
         clearSilenceTimer();
         if (gotFinal && lastTranscript) {
-          silenceTimer = setTimeout(finalizeVoiceQuery, 250);
+          silenceTimer = setTimeout(finalizeVoiceQuery, 200);
         } else if (lastTranscript) {
-          silenceTimer = setTimeout(finalizeVoiceQuery, 1000);
+          silenceTimer = setTimeout(finalizeVoiceQuery, 850);
         }
       };
 
@@ -1242,7 +1429,7 @@
         }
         output.textContent = e.error === 'not-allowed'
           ? 'Разреши доступ к микрофону в настройках Safari, босс.'
-          : 'Не расслышал. Нажми на сферу ещё раз или напиши текстом.';
+          : 'Не расслышал. Нажми микрофон ещё раз или напиши текстом.';
       };
 
       recognition.onend = () => {
@@ -1259,14 +1446,12 @@
     }
 
     btnMic.onclick = () => {
-      unlockAudio();
       if (!getSavedKey()) {
         openKeyGate(false);
         return;
       }
-      if (isSpeaking && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        setVisualState('idle');
+      if (isSpeaking) {
+        stopSpeakingNow(true);
         return;
       }
       if (isListening) {
@@ -1288,7 +1473,7 @@
 
     // --- BACK-TAP / CLIPBOARD SCREENSHOT HANDLER ---
     function showCatchBanner() {
-      if (!getSavedKey() || isThinking) return;
+      if (!getSavedKey() || isThinking || isSpeaking) return;
       catchBanner.classList.add('visible');
     }
 
@@ -1298,6 +1483,7 @@
 
     async function readClipboardImage(autoRun = true) {
       if (!getSavedKey()) return;
+      stopSpeakingNow(false);
       hideCatchBanner();
       if (!navigator.clipboard || !navigator.clipboard.read) {
         if (!autoRun) output.textContent = 'Выбери скрин через иконку галереи рядом.';
@@ -1340,25 +1526,19 @@
       thumbImg.src = '';
     }
 
-    catchBanner.onclick = () => {
-      unlockAudio();
-      readClipboardImage(true);
-    };
+    catchBanner.onclick = () => readClipboardImage(true);
+    btnClip.onclick = () => readClipboardImage(true);
 
-    btnClip.onclick = () => {
-      unlockAudio();
-      readClipboardImage(true);
-    };
-
-    // When returning to Broski after Back-Tap shortcut opens the URL, surface quick-catch button
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && getSavedKey() && !isThinking) {
+      if (document.visibilityState === 'hidden') {
+        stopSpeakingNow(true);
+      } else if (document.visibilityState === 'visible' && getSavedKey() && !isThinking) {
         showCatchBanner();
       }
     });
 
     fileInput.onchange = (e) => {
-      unlockAudio();
+      stopSpeakingNow(false);
       const f = e.target.files[0];
       if (f) loadBlob(f, true);
       fileInput.value = '';
@@ -1374,12 +1554,12 @@
     };
 
     function quickAsk(prompt) {
-      unlockAudio();
+      stopSpeakingNow(false);
       askGemini(prompt);
     }
 
     btnSend.onclick = () => {
-      unlockAudio();
+      stopSpeakingNow(false);
       const val = textInput.value.trim();
       if (!val) return;
       textInput.value = '';
@@ -1398,17 +1578,18 @@
       }
       if (isThinking) return;
 
+      stopSpeakingNow(false);
       hideCatchBanner();
       setVisualState('thinking');
       output.textContent = 'Сканирую...';
 
       try {
         const sys =
-          'Ты — Broski, умный, харизматичный и слегка саркастичный ИИ-ассистент в стиле Джарвиса. ' +
-          'Обращаешься к пользователю "босс" на русском языке. ' +
-          'Если на картинке торговый график (крипта, форекс, индексы): выдай чёткий профессиональный SMC/ICT разбор (структура BOS/CHoCH, ликвидность, имбалансы FVG, ключевые уровни и сценарий). ' +
-          'Если на картинке тест или задача: дай точный ответ и краткое пояснение. ' +
-          'Пиши ёмко (3-5 предложений), чистым текстом без markdown-звёздочек и лишних символов.';
+          'Ты — Broski, живой, харизматичный и дерзкий ИИ-бро с характером. ' +
+          'Обращаешься к пользователю "босс" на русском языке. Говоришь живо, с интонацией и лёгким стёбом, без воды и канцелярита. ' +
+          'Если на картинке торговый график (крипта, форекс, индексы): дай чёткий SMC/ICT разбор (структура BOS/CHoCH, ликвидность, имбалансы FVG, ключевые уровни и сценарий). ' +
+          'Если на картинке тест или задача: дай точный ответ и короткое пояснение. ' +
+          'Пиши коротко (2-4 ёмких предложения), чистым текстом без звёздочек и маркдаун-символов.';
 
         const parts = [{ text: `${sys}
 
@@ -1429,8 +1610,8 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               generationConfig: {
-                temperature: 0.65,
-                maxOutputTokens: 380
+                temperature: 0.78,
+                maxOutputTokens: 260
               },
               contents: [{ parts }]
             })
@@ -1451,7 +1632,6 @@
 
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'Пустой ответ.';
         output.textContent = reply;
-        setVisualState('idle');
         speak(reply);
       } catch (err) {
         setVisualState('idle');
